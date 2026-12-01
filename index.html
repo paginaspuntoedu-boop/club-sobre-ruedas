@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a192f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Centenarios">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="archivos/logo.png">
+    <link rel="apple-touch-icon" href="archivos/logo.png">
+    <title>Centenarios sobre Ruedas - Club de Patinaje</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative background elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 1: LOGIN -->
+    <!-- ========================================================================= -->
+    <main id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-logo-wrapper">
+                    <!-- Display Club Logo -->
+                    <img id="login-logo-display" src="archivos/logo.png" alt="Club Logo" class="skate-svg" onerror="this.style.display='none'; document.getElementById('login-logo-fallback').classList.remove('hide')">
+                    <!-- Default Skate Logo SVG as fallback if logo doesn't load -->
+                    <svg id="login-logo-fallback" class="skate-svg hide" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="url(#grad1)" stroke="var(--cyan-glow)" stroke-width="2" stroke-dasharray="8 4"/>
+                        <path d="M30 45 C35 30, 65 30, 70 45 L72 50 C75 55, 65 60, 50 60 C35 60, 25 55, 28 50 Z" fill="var(--glass-bg)" stroke="var(--cyan-light)" stroke-width="2"/>
+                        <circle cx="38" cy="68" r="8" fill="url(#grad2)" stroke="var(--teal)" stroke-width="2"/>
+                        <circle cx="38" cy="68" r="3" fill="#fff"/>
+                        <circle cx="62" cy="68" r="8" fill="url(#grad2)" stroke="var(--teal)" stroke-width="2"/>
+                        <circle cx="62" cy="68" r="3" fill="#fff"/>
+                        <path d="M35 55 H65" stroke="var(--cyan-light)" stroke-width="3" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--blue-medium)"/>
+                                <stop offset="100%" stop-color="var(--blue-dark)"/>
+                            </linearGradient>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--teal)"/>
+                                <stop offset="100%" stop-color="var(--cyan)"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h2>Centenarios sobre Ruedas</h2>
+                <p class="login-subtitle">Plataforma Administrativa de Patinaje</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="mail"></i>
+                            <input type="email" id="login-email" placeholder="correo@ejemplo.com" required autocomplete="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="lock"></i>
+                            <input type="password" id="login-password" placeholder="••••••••••••" required autocomplete="current-password">
+                        </div>
+                    </div>
+                    
+                    <div id="login-error" class="error-msg hide">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>Credenciales incorrectas. Intente de nuevo.</span>
+                    </div>
+                    
+                    <button type="submit" id="btn-login" class="btn btn-primary">
+                        <span>Iniciar Sesión</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- SCREEN 2: DASHBOARD -->
+    <!-- ========================================================================= -->
+    <main id="dashboard-screen" class="screen">
+        <div class="dashboard-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <!-- Logo container which allows upload -->
+                    <div class="logo-container" id="logo-uploader-trigger">
+                        <img id="club-logo-display" src="" alt="Club Logo" class="club-logo hide">
+                        <div id="default-logo-placeholder" class="default-logo">
+                            <!-- Fallback default skate svg -->
+                            <svg class="skate-svg-mini" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="rgba(13, 27, 42, 0.6)" stroke="var(--cyan-light)" stroke-width="2"/>
+                                <path d="M30 45 C35 30, 65 30, 70 45 L72 50 C75 55, 65 60, 50 60 C35 60, 25 55, 28 50 Z" fill="rgba(255, 255, 255, 0.1)" stroke="var(--cyan-light)" stroke-width="2"/>
+                                <circle cx="38" cy="68" r="8" fill="var(--teal)"/>
+                                <circle cx="62" cy="68" r="8" fill="var(--teal)"/>
+                            </svg>
+                        </div>
+                        <div class="logo-overlay">
+                            <i data-lucide="camera"></i>
+                            <span>Cambiar Logo</span>
+                        </div>
+                        <!-- Hidden File input -->
+                        <input type="file" id="logo-file-input" accept="image/*" class="hide">
+                    </div>
+                    <div class="club-info">
+                        <h3 id="club-name-text">Club Centenarios</h3>
+                        <span class="club-tag">Sobre Ruedas</span>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION MENUS -->
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li>
+                            <button id="menu-deportistas" class="nav-btn active" data-view="deportistas">
+                                <i data-lucide="users"></i>
+                                <span>Deportistas</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button id="menu-financiero" class="nav-btn" data-view="financiero">
+                                <i data-lucide="dollar-sign"></i>
+                                <span>Financiero</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button id="menu-campeonatos" class="nav-btn" data-view="campeonatos">
+                                <i data-lucide="trophy"></i>
+                                <span>Campeonatos</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- USER INFO / BACKUP / LOGOUT -->
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="avatar">CV</div>
+                        <div class="user-meta">
+                            <p class="user-name">Carlos Vargas</p>
+                            <p class="user-role">Administrador</p>
+                        </div>
+                    </div>
+                    <div class="backup-actions">
+                        <button id="btn-export-backup" class="btn btn-backup" title="Descargar copia de seguridad">
+                            <i data-lucide="download"></i>
+                            <span>Respaldo</span>
+                        </button>
+                        <button id="btn-import-backup" class="btn btn-backup" title="Restaurar copia de seguridad">
+                            <i data-lucide="upload"></i>
+                            <span>Restaurar</span>
+                        </button>
+                        <input type="file" id="backup-file-input" accept="application/json,.json" class="hide">
+                    </div>
+                    <button id="btn-logout" class="btn btn-logout" title="Cerrar Sesión">
+                        <i data-lucide="log-out"></i>
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN PANEL CONTENT -->
+            <div class="main-panel">
+                <header class="panel-header">
+                    <div class="header-title">
+                        <h1 id="current-view-title">Deportistas</h1>
+                        <p class="header-subtitle">Gestión del Club de Patinaje</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="live-date" id="live-date">Domingo, 16 de Agosto</span>
+                        <div class="logo-badge-container">
+                            <img id="header-logo-preview" src="" alt="Logo" class="mini-logo hide">
+                        </div>
+                    </div>
+                </header>
+
+                <main class="panel-content">
+                    
+                    <!-- ========================================================================= -->
+                    <!-- SUB-VIEW: DEPORTISTAS -->
+                    <!-- ========================================================================= -->
+                    <section id="view-deportistas" class="dashboard-view active">
+                        <!-- Summary Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card blue">
+                                <div class="stat-icon">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Total Deportistas</span>
+                                    <h3 class="stat-value" id="stats-total-deportistas">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card green">
+                                <div class="stat-icon">
+                                    <i data-lucide="user-check"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Activos</span>
+                                    <h3 class="stat-value" id="stats-activos-deportistas">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card orange">
+                                <div class="stat-icon">
+                                    <i data-lucide="award"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Nivel Profesional</span>
+                                    <h3 class="stat-value" id="stats-profesionales-deportistas">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Management Control Bar -->
+                        <div class="control-bar">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="search-deportistas" placeholder="Buscar deportista por nombre...">
+                            </div>
+                            <div class="filter-actions">
+                                <select id="filter-categoria">
+                                    <option value="todos">Todas las categorías</option>
+                                    <option value="Escuela">Escuela</option>
+                                    <option value="Iniciación">Iniciación</option>
+                                    <option value="Transición">Transición</option>
+                                    <option value="Profesional">Profesional</option>
+                                </select>
+                                <select id="filter-estado">
+                                    <option value="activo" selected>Activos</option>
+                                    <option value="inactivo">Inactivos</option>
+                                    <option value="todos">Todos los estados</option>
+                                </select>
+                                <button id="btn-open-deportista-modal" class="btn btn-primary">
+                                    <i data-lucide="plus"></i>
+                                    <span>Nuevo Deportista</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Deportistas Container -->
+                        <div class="list-container">
+                            <div class="table-responsive">
+                                <table class="custom-table" id="table-deportistas">
+                                    <thead>
+                                        <tr>
+                                            <th class="sortable-header" data-sort="nombre">
+                                                <div style="display: flex; align-items: center; gap: 6px;">
+                                                    Deportista
+                                                    <i data-lucide="chevrons-up-down" class="sort-icon" style="width: 14px; height: 14px; opacity: 0.6;"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sortable-header" data-sort="edad">
+                                                <div style="display: flex; align-items: center; gap: 6px;">
+                                                    Edad
+                                                    <i data-lucide="chevrons-up-down" class="sort-icon" style="width: 14px; height: 14px; opacity: 0.6;"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sortable-header" data-sort="categoria">
+                                                <div style="display: flex; align-items: center; gap: 6px;">
+                                                    Categoría
+                                                    <i data-lucide="chevrons-up-down" class="sort-icon" style="width: 14px; height: 14px; opacity: 0.6;"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sortable-header" data-sort="fechaIngreso">
+                                                <div style="display: flex; align-items: center; gap: 6px;">
+                                                    Fecha Ingreso
+                                                    <i data-lucide="chevrons-up-down" class="sort-icon" style="width: 14px; height: 14px; opacity: 0.6;"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sortable-header" data-sort="estado">
+                                                <div style="display: flex; align-items: center; gap: 6px;">
+                                                    Estado
+                                                    <i data-lucide="chevrons-up-down" class="sort-icon" style="width: 14px; height: 14px; opacity: 0.6;"></i>
+                                                </div>
+                                            </th>
+                                            <th class="text-right">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="deportistas-list-body">
+                                        <!-- Dynamic rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="deportistas-empty-state" class="empty-state hide">
+                                <i data-lucide="users" class="empty-icon"></i>
+                                <h4>No hay deportistas registrados</h4>
+                                <p>Comienza agregando un deportista al club utilizando el botón "Nuevo Deportista".</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- SUB-VIEW: FINANCIERO -->
+                    <!-- ========================================================================= -->
+                    <section id="view-financiero" class="dashboard-view">
+                        <!-- Financial Summary Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card green">
+                                <div class="stat-icon">
+                                    <i data-lucide="trending-up"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Total Ingresos</span>
+                                    <h3 class="stat-value text-green" id="stats-total-ingresos">$0.00</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card red">
+                                <div class="stat-icon">
+                                    <i data-lucide="trending-down"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Total Egresos</span>
+                                    <h3 class="stat-value text-red" id="stats-total-egresos">$0.00</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card balance" id="balance-card">
+                                <div class="stat-icon">
+                                    <i data-lucide="wallet"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Saldo Disponible</span>
+                                    <h3 class="stat-value" id="stats-saldo-neto">$0.00</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Health Bar Chart -->
+                        <div class="budget-chart-container">
+                            <div class="budget-chart-header">
+                                <span>Salud Financiera (Ingresos vs Egresos)</span>
+                                <span id="budget-percentage-text">100% de Ahorro</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="budget-progress-bar" class="progress-bar-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="budget-legend">
+                                <span><span class="dot income-dot"></span>Ingresos</span>
+                                <span><span class="dot expense-dot"></span>Egresos</span>
+                            </div>
+                        </div>
+
+                        <!-- Management Control Bar -->
+                        <div class="control-bar">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="search-financiero" placeholder="Buscar por descripción...">
+                            </div>
+                            <div class="filter-actions">
+                                <select id="filter-tipo-transaccion">
+                                    <option value="todos">Todos los movimientos</option>
+                                    <option value="ingreso">Ingresos</option>
+                                    <option value="egreso">Egresos</option>
+                                </select>
+                                <button id="btn-open-transaccion-modal" class="btn btn-primary">
+                                    <i data-lucide="plus"></i>
+                                    <span>Nuevo Movimiento</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Financial Ledger List -->
+                        <div class="list-container">
+                            <div class="table-responsive">
+                                <table class="custom-table" id="table-financiero">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Descripción</th>
+                                            <th>Categoría</th>
+                                            <th>Tipo</th>
+                                            <th>Monto</th>
+                                            <th class="text-right">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="financiero-list-body">
+                                        <!-- Dynamic rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="financiero-empty-state" class="empty-state hide">
+                                <i data-lucide="dollar-sign" class="empty-icon"></i>
+                                <h4>No hay transacciones registradas</h4>
+                                <p>Registra un nuevo movimiento financiero para comenzar el balance.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- SUB-VIEW: CAMPEONATOS -->
+                    <!-- ========================================================================= -->
+                    <section id="view-campeonatos" class="dashboard-view">
+                        <!-- Summary Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card blue">
+                                <div class="stat-icon">
+                                    <i data-lucide="trophy"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Campeonatos Registrados</span>
+                                    <h3 class="stat-value" id="stats-total-campeonatos">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card purple">
+                                <div class="stat-icon">
+                                    <i data-lucide="calendar"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Próximos Eventos</span>
+                                    <h3 class="stat-value" id="stats-proximos-campeonatos">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card gold">
+                                <div class="stat-icon">
+                                    <i data-lucide="medal"></i>
+                                </div>
+                                <div class="stat-data">
+                                    <span class="stat-label">Total Inscripciones</span>
+                                    <h3 class="stat-value" id="stats-inscritos-totales">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Management Control Bar -->
+                        <div class="control-bar">
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="search-campeonatos" placeholder="Buscar campeonatos...">
+                            </div>
+                            <div class="filter-actions">
+                                <button id="btn-open-campeonato-modal" class="btn btn-primary">
+                                    <i data-lucide="plus"></i>
+                                    <span>Nuevo Campeonato</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Campeonatos Grid / Timeline -->
+                        <div id="campeonatos-grid" class="campeonatos-grid">
+                            <!-- Dynamic championship cards will go here -->
+                        </div>
+
+                        <div id="campeonatos-empty-state" class="empty-state hide">
+                            <i data-lucide="trophy" class="empty-icon"></i>
+                            <h4>No hay campeonatos programados</h4>
+                            <p>Organiza o agrega campeonatos en los que participa el club para inscribir deportistas.</p>
+                        </div>
+                    </section>
+
+                </main>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- MODALS AND OVERLAYS -->
+    <!-- ========================================================================= -->
+
+    <!-- MODAL 1: REGISTRO/EDICIÓN DEPORTISTA (HOJA DE VIDA) -->
+    <div id="modal-deportista" class="modal-overlay">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h3 id="deportista-modal-title">Hoja de Vida del Deportista</h3>
+                    <p class="modal-subtitle">Información detallada del deportista y su acudiente</p>
+                </div>
+                <button class="modal-close btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+
+            <!-- Tabs Navigation Header -->
+            <div class="modal-tabs">
+                <button type="button" class="tab-btn active" data-tab="tab-deportista">
+                    <i data-lucide="user"></i>
+                    <span>Datos del Deportista</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="tab-acudiente">
+                    <i data-lucide="shield-check"></i>
+                    <span>Datos del Acudiente</span>
+                </button>
+            </div>
+            
+            <form id="form-deportista" novalidate>
+                <input type="hidden" id="deportista-index">
+                <div class="modal-body">
+                    
+                    <!-- TAB 1: DATOS DEL DEPORTISTA -->
+                    <div id="tab-deportista" class="tab-content active">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-nombre">Nombres <span class="req">*</span></label>
+                                <input type="text" id="deportista-nombre" placeholder="Ej. Sofía" required data-type="text">
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-apellidos">Apellidos <span class="req">*</span></label>
+                                <input type="text" id="deportista-apellidos" placeholder="Ej. Rodríguez Bernal" required data-type="text">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-tipo-id">Tipo Identificación <span class="req">*</span></label>
+                                <select id="deportista-tipo-id" required>
+                                    <option value="TI">Tarjeta de Identidad (TI)</option>
+                                    <option value="CC">Cédula de Ciudadanía (CC)</option>
+                                    <option value="RC">Registro Civil (RC)</option>
+                                    <option value="CE">Cédula de Extranjería (CE)</option>
+                                    <option value="PAS">Pasaporte</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-num-id">Número Identificación <span class="req">*</span></label>
+                                <input type="text" inputmode="numeric" id="deportista-num-id" placeholder="Ej. 1098765432" required data-type="number">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-fecha-nac">Fecha Nacimiento <span class="req">*</span></label>
+                                <input type="date" id="deportista-fecha-nac" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-eps">EPS <span class="optional">(Opcional)</span></label>
+                                <input type="text" id="deportista-eps" placeholder="Ej. Sura, Sanitas, Salud Total">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-fecha">Fecha Ingreso <span class="req">*</span></label>
+                                <input type="date" id="deportista-fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-fecha-retiro">Fecha Retiro <span class="optional">(Opcional)</span></label>
+                                <input type="date" id="deportista-fecha-retiro">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-categoria">Categoría <span class="req">*</span></label>
+                                <select id="deportista-categoria" required>
+                                    <option value="Escuela">Escuela</option>
+                                    <option value="Iniciación">Iniciación</option>
+                                    <option value="Transición">Transición</option>
+                                    <option value="Profesional">Profesional</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-sede">Sede <span class="req">*</span></label>
+                                <select id="deportista-sede" required>
+                                    <option value="Sede Principal Centenarios">Sede Principal Centenarios</option>
+                                    <option value="Sede Norte">Sede Norte</option>
+                                    <option value="Sede Sur">Sede Sur</option>
+                                    <option value="Patinódromo Municipal">Patinódromo Municipal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="deportista-direccion">Dirección <span class="optional">(Opcional)</span></label>
+                                <input type="text" id="deportista-direccion" placeholder="Ej. Calle 15 # 24-10, Armenia">
+                            </div>
+                            <div class="form-group">
+                                <label for="deportista-estado">Estado Deportista <span class="req">*</span></label>
+                                <select id="deportista-estado">
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: DATOS DEL ACUDIENTE -->
+                    <div id="tab-acudiente" class="tab-content">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="acudiente-nombre">Nombre Completo del Acudiente <span class="req">*</span></label>
+                                <input type="text" id="acudiente-nombre" placeholder="Ej. María Fernanda Bernal" required data-type="text">
+                            </div>
+                            <div class="form-group">
+                                <label for="acudiente-parentesco">Parentesco <span class="req">*</span></label>
+                                <select id="acudiente-parentesco" required>
+                                    <option value="Madre">Madre</option>
+                                    <option value="Padre">Padre</option>
+                                    <option value="Tutor Legal">Tutor Legal</option>
+                                    <option value="Abuelo/a">Abuelo/a</option>
+                                    <option value="Tío/a">Tío/a</option>
+                                    <option value="Hermano/a">Hermano/a</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="acudiente-tipo-id">Tipo Doc. Acudiente <span class="req">*</span></label>
+                                <select id="acudiente-tipo-id" required>
+                                    <option value="CC">Cédula de Ciudadanía (CC)</option>
+                                    <option value="CE">Cédula de Extranjería (CE)</option>
+                                    <option value="PAS">Pasaporte</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="acudiente-num-id">Número Doc. Acudiente <span class="req">*</span></label>
+                                <input type="text" inputmode="numeric" id="acudiente-num-id" placeholder="Ej. 52987654" required data-type="number">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="acudiente-celular">Celular del Acudiente <span class="req">* (10 dígitos)</span></label>
+                                <input type="tel" inputmode="numeric" id="acudiente-celular" placeholder="Ej. 3101234567" maxlength="10" required data-type="number">
+                                <small class="input-hint">Debe ingresar exactamente 10 dígitos numéricos.</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="acudiente-email">Correo Electrónico Acudiente <span class="req">*</span></label>
+                                <input type="email" id="acudiente-email" placeholder="acudiente@ejemplo.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer modal-footer-between">
+                    <div class="modal-nav-actions">
+                        <button type="button" id="btn-tab-prev" class="btn btn-secondary hide">
+                            <i data-lucide="arrow-left"></i>
+                            <span>Deportista</span>
+                        </button>
+                        <button type="button" id="btn-tab-next" class="btn btn-secondary">
+                            <span>Siguiente: Acudiente</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="modal-submit-actions">
+                        <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="check-circle"></i>
+                            <span>Guardar Hoja de Vida</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: REGISTRO/EDICIÓN FINANCIERO -->
+    <div id="modal-transaccion" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="transaccion-modal-title">Registrar Movimiento Financiero</h3>
+                <button class="modal-close btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-transaccion">
+                <input type="hidden" id="transaccion-index">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="transaccion-tipo">Tipo de Movimiento</label>
+                        <div class="radio-toggle">
+                            <label class="radio-label">
+                                <input type="radio" name="transaccion-tipo" value="ingreso" checked>
+                                <span class="radio-custom income-btn">
+                                    <i data-lucide="trending-up"></i> Ingreso
+                                </span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="transaccion-tipo" value="egreso">
+                                <span class="radio-custom expense-btn">
+                                    <i data-lucide="trending-down"></i> Egreso
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="transaccion-descripcion">Descripción / Detalle</label>
+                        <input type="text" id="transaccion-descripcion" placeholder="Ej. Cuota mensual de deportistas o Compra de patines" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="transaccion-monto">Monto ($)</label>
+                            <input type="number" id="transaccion-monto" placeholder="Ej. 120000" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transaccion-categoria">Categoría</label>
+                            <select id="transaccion-categoria" required>
+                                <option value="Mensualidad">Mensualidad</option>
+                                <option value="Inscripción">Inscripción</option>
+                                <option value="Equipamiento">Equipamiento</option>
+                                <option value="Viajes / Viáticos">Viajes / Viáticos</option>
+                                <option value="Eventos / Uniformes">Eventos / Uniformes</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="transaccion-fecha">Fecha del Movimiento</label>
+                        <input type="date" id="transaccion-fecha" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Movimiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REGISTRO/EDICIÓN CAMPEONATO -->
+    <div id="modal-campeonato" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="campeonato-modal-title">Programar Nuevo Campeonato</h3>
+                <button class="modal-close btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-campeonato">
+                <input type="hidden" id="campeonato-index">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="campeonato-nombre">Nombre del Campeonato</label>
+                        <input type="text" id="campeonato-nombre" placeholder="Ej. Copa Nacional de Velocidad 2026" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="campeonato-lugar">Lugar / Ciudad</label>
+                            <input type="text" id="campeonato-lugar" placeholder="Ej. Medellín, Antioquia" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="campeonato-categoria">Categoría Convocada</label>
+                            <select id="campeonato-categoria" required>
+                                <option value="Todas">Todas las categorías</option>
+                                <option value="Iniciación / Escuela">Iniciación / Escuela</option>
+                                <option value="Transición">Transición</option>
+                                <option value="Profesional / Avanzado">Profesional / Avanzado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="campeonato-fecha">Fecha del Evento</label>
+                        <input type="date" id="campeonato-fecha" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Campeonato</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: GESTIONAR INSCRIPCIONES A CAMPEONATO -->
+    <div id="modal-inscripciones" class="modal-overlay">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h3 id="inscripciones-modal-title">Inscribir Deportistas</h3>
+                    <p class="modal-subtitle" id="inscripciones-modal-subtitle">Campeonato Especial</p>
+                </div>
+                <button class="modal-close btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box mb-4">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-inscripciones" placeholder="Buscar deportista para inscribir...">
+                </div>
+                
+                <div class="inscripciones-list-wrapper">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th width="80px">Inscribir</th>
+                                    <th>Deportista</th>
+                                    <th>Edad</th>
+                                    <th>Categoría</th>
+                                    <th>Estado Club</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inscripciones-list-body">
+                                <!-- Skaters list with checkboxes -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="inscripciones-empty-state" class="empty-state hide">
+                        <i data-lucide="user-minus" class="empty-icon"></i>
+                        <h4>No hay deportistas disponibles</h4>
+                        <p>Asegúrate de tener deportistas registrados en el club antes de inscribirlos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="selection-count" id="inscripciones-count">0 seleccionados</span>
+                <div>
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cerrar</button>
+                    <button type="button" id="btn-save-inscripciones" class="btn btn-primary">Guardar Inscripciones</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
